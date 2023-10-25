@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<fileset-config file-format-version="1.2.0" simple-config="false" sync-formatter="false">
+  <local-check-config name="maven-checkstyle-plugin validate" location="file:/C:/Users/dalji/Documents/RHUL/Rhul%20YR%202/Software%20engineering/Coursework1/Calculator/Calculator/src/main/resources/googlePlus.xml" type="remote" description="maven-checkstyle-plugin configuration validate">
+    <property name="checkstyle.header.file" value="C:\Users\dalji\eclipse-workspace\.metadata\.plugins\org.eclipse.core.resources\.projects\Calculator\com.basistech.m2e.code.quality.checkstyleConfigurator\checkstyle-header-validate.txt"/>
+    <property name="checkstyle.cache.file" value="${project_loc}/target/checkstyle-cachefile"/>
+  </local-check-config>
+  <fileset name="java-sources-validate" enabled="true" check-config-name="maven-checkstyle-plugin validate" local="true">
+    <file-match-pattern match-pattern="^src/main/java/.*\.java" include-pattern="true"/>
+    <file-match-pattern match-pattern="^src/main/resources/.*\.properties" include-pattern="true"/>
+    <file-match-pattern match-pattern="^src/test/resources/.*\.properties" include-pattern="true"/>
+  </fileset>
+  <filter name="WriteProtectedFiles" enabled="true"/>
+  <filter name="DerivedFiles" enabled="true"/>
+  <filter name="UnOpenedFiles" enabled="true"/>
+  <filter name="FilesFromPackage" enabled="true"/>
+  <filter name="FilesInSync" enabled="true"/>
+  <filter name="FilesOlderThanOneDay" enabled="true"/>
+</fileset-config>
