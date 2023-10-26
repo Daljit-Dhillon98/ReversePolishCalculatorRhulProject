@@ -20,4 +20,13 @@ class TestNumStack {
     ns.push((float)5);
     assertEquals(ns.size(), 1, "Push on a stack should result in size 1");
   }
+  
+  @Test
+  /**
+   * Test 2
+   */
+  void testPushPop() {
+    ns.push((float)5);
+    assertEquals(5f, ns.pop(),"Pop on a numStack after a push of a float value 5");
+  }
 }
