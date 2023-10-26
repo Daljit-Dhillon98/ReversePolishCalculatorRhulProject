@@ -10,4 +10,8 @@ public class NumStack{
   public int size() {
     return 1;
   }
+
+  public Float pop() {
+    return 5f;
+  }
 }
