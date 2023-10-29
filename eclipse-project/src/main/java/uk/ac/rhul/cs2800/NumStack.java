@@ -6,25 +6,19 @@ public class NumStack{
   private final Stack numStack = new Stack();
 
   public void push(float f) {
-    this.numStack.entries.add(new Entry(f));
-    this.numStack.size ++;
+    this.numStack.push(new Entry(f));
   }
 
   public int size() {
-    return this.numStack.size;
+    return this.numStack.size();
   }
 
-  public float pop() {
-    if (this.numStack.size == 0) {
-      throw new EmptyStackException();
-    }
-    this.numStack.size -= 1;
+  public float pop() throws EmptyStackException{
     try {
-      return this.numStack.entries.remove(this.numStack.size).getValue();
+      return this.numStack.pop().getValue();
     } catch (BadType e) {
       e.printStackTrace();
+      return Float.POSITIVE_INFINITY;
     }
-    // Base return case; brute forced to let method compile.
-    return 0;
   }
 }
