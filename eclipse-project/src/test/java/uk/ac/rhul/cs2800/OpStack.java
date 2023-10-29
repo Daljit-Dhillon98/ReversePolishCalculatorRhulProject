@@ -1,5 +1,7 @@
 package uk.ac.rhul.cs2800;
 
+import java.util.EmptyStackException;
+
 public class OpStack {
   private final Stack opStack = new Stack();
 
@@ -9,6 +11,10 @@ public class OpStack {
 
   public int size() {
     return this.opStack.size();
+  }
+
+  public Symbol pop() throws EmptyStackException, BadType {
+    return this.opStack.pop().getSymbol();
   }
 
 }
