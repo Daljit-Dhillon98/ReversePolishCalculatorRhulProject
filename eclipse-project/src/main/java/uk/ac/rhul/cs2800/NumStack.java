@@ -24,4 +24,8 @@ public class NumStack{
       return Float.POSITIVE_INFINITY;
     }
   }
+
+  public float top() throws EmptyStackException, BadType {
+    return this.numStack.top().getValue();
+  }
 }
