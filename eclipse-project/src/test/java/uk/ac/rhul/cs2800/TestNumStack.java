@@ -26,8 +26,11 @@ class TestNumStack {
   @Test
   /*
    * Test 2
+   * Test 6 Updated the constructor of the test to now throw the 2 
+   * exceptions as the constructor for the method in the NumStack class 
+   * was changed.
    */
-  void testPushPop() {
+  void testPushPop() throws EmptyStackException, BadType {
     ns.push((float)5);
     assertEquals(5f, ns.pop(),"Pop on a numStack after a push of a float value 5");
   }
