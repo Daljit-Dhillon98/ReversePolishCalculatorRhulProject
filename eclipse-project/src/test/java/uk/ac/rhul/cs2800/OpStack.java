@@ -17,4 +17,8 @@ public class OpStack {
     return this.opStack.pop().getSymbol();
   }
 
+  public Symbol top() throws BadType {
+    return this.opStack.top().getSymbol();
+  }
+
 }
