@@ -56,4 +56,14 @@ class TestNumStack {
     assertThrows(EmptyStackException.class, () -> ns.pop(),
         "Pop on an empty stack should throw an exception");
   }
+  
+  @Test
+  /*
+   * Test 5 
+   */
+  void topBruteForce() throws BadType {
+    ns.push((float)5);
+    assertEquals(5, ns.top(),
+        "Top of the stack after 1 push should return the single item");
+  }
 }
