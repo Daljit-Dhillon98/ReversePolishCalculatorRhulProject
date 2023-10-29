@@ -51,5 +51,15 @@ class TestStrStack {
     assertThrows(EmptyStackException.class, () -> ss.pop(),
         "Pop on an empty stack should throw an exception");
   }
+  
+  @Test
+  /*
+   * Test 4 
+   */
+  void top() throws BadType {
+    ss.push("da Muqabla");
+    assertEquals("da Muqabla", ss.top(),
+        "Top of the stack after 1 push should return the single item");
+  }
 
 }
