@@ -1,5 +1,7 @@
 package uk.ac.rhul.cs2800;
 
+import java.util.EmptyStackException;
+
 public class StrStack {
   private final Stack strStack = new Stack();
 
@@ -9,6 +11,10 @@ public class StrStack {
 
   public int size() {
     return this.strStack.size();
+  }
+
+  public String pop() throws EmptyStackException, BadType {
+    return this.strStack.pop().getString();
   }
 
 }
