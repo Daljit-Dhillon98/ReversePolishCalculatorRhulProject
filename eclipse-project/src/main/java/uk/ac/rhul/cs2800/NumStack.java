@@ -11,7 +11,7 @@ public class NumStack{
   }
 
   public int size() {
-    return 1;
+    return this.numStack.size;
   }
 
   public float pop() {
@@ -19,6 +19,12 @@ public class NumStack{
       throw new EmptyStackException();
     }
     this.numStack.size -= 1;
-    return 5f;
+    try {
+      return this.numStack.entries.remove(this.numStack.size).getValue();
+    } catch (BadType e) {
+      e.printStackTrace();
+    }
+    // Base return case; brute forced to let method compile.
+    return 0;
   }
 }
