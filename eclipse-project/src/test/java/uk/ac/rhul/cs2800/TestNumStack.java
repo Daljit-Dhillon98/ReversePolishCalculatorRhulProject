@@ -24,7 +24,7 @@ class TestNumStack {
   }
   
   @Test
-  /**
+  /*
    * Test 2
    */
   void testPushPop() {
@@ -39,5 +39,21 @@ class TestNumStack {
   void testPopWhenEmpty() {
     assertThrows(EmptyStackException.class, () -> ns.pop(),
         "Pop cannot be commited to an empty stack");
+  }
+  
+  @Test
+  /*
+   * Test 4 
+   */
+  void pushSizePopSizePop() throws BadType {
+    ns.push((float)5);
+    assertEquals(ns.size(), 1,
+        "After pushing 1 item, the size of the stack should be 1");
+    assertEquals(ns.pop(), 5,
+        "Push then pop should return the most recent value; 5");
+    assertEquals(ns.size(), 0,
+        "After popping the only pushed item, the size should be 0");
+    assertThrows(EmptyStackException.class, () -> ns.pop(),
+        "Pop on an empty stack should throw an exception");
   }
 }
