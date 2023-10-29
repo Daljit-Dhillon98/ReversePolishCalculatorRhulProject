@@ -17,7 +17,7 @@ public class StrStack {
     return this.strStack.pop().getString();
   }
 
-  public String top() throws BadType {
+  public String top() throws EmptyStackException, BadType {
     return this.strStack.top().getString();
   }
 
