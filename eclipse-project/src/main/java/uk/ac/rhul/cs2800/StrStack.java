@@ -13,12 +13,20 @@ public class StrStack {
     return this.strStack.size();
   }
 
-  public String pop() throws EmptyStackException, BadType {
-    return this.strStack.pop().getString();
+  public String pop() throws EmptyStackException {
+    try {
+      return this.strStack.pop().getString();
+    } catch (BadType e) {
+      return null;
+    }
   }
 
-  public String top() throws EmptyStackException, BadType {
-    return this.strStack.top().getString();
+  public String top() throws EmptyStackException {
+    try {
+      return this.strStack.top().getString();
+    } catch (BadType e) {
+      return null;
+    }
   }
 
 }
