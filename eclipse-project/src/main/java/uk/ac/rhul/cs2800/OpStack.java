@@ -13,12 +13,20 @@ public class OpStack {
     return this.opStack.size();
   }
 
-  public Symbol pop() throws EmptyStackException, BadType {
-    return this.opStack.pop().getSymbol();
+  public Symbol pop() throws EmptyStackException {
+    try {
+      return this.opStack.pop().getSymbol();
+    } catch (BadType e) {
+      return Symbol.INVALID;
+    }
   }
 
-  public Symbol top() throws EmptyStackException, BadType {
-    return this.opStack.top().getSymbol();
+  public Symbol top() throws EmptyStackException {
+    try {
+      return this.opStack.top().getSymbol();
+    } catch (BadType e) {
+      return Symbol.INVALID;
+    }
   }
 
 }
