@@ -16,7 +16,9 @@ class TestNumStack {
 
   @Test
   /*
-   * Test 1
+   * Test 1 Declared a final instance of a stack which will act as the number
+   * stack. Push and size methods make use of respective methods from the base
+   * stack class.
    */
   void testPush() {
     ns.push((float) 5);
@@ -25,8 +27,11 @@ class TestNumStack {
 
   @Test
   /*
-   * Test 2 Test 6 Updated the constructor of the test to now throw the 2 exceptions as the
+   * Test 2 Pop method calls the pop method from the base stack class on the final
+   * instance of the stack
+   * Test 6 Updated the constructor of the test to now throw the 2 exceptions as the
    * constructor for the method in the NumStack class was changed.
+   * Test 7
    */
   void testPushPop() throws EmptyStackException {
     ns.push((float) 5);
@@ -35,7 +40,8 @@ class TestNumStack {
 
   @Test
   /*
-   * Test 3
+   * Test 3 Checks that the pop method correctly throws the EmptyStackException
+   * exception when called on an empty stack.
    */
   void testPopWhenEmpty() {
     assertThrows(EmptyStackException.class, () -> ns.pop(),
@@ -44,7 +50,8 @@ class TestNumStack {
 
   @Test
   /*
-   * Test 4
+   * Test 4 Test added to check how well the methods adapt to different circumstances.
+   * No changes made to the programs.
    */
   void pushSizePopSizePop() {
     ns.push((float) 5);
@@ -57,9 +64,10 @@ class TestNumStack {
 
   @Test
   /*
-   * Test 5
+   * Test 5 Top method calls the top method from the base stack class on the final
+   * instance of the stack.
    */
-  void topBruteForce() {
+  void testTop() {
     ns.push((float) 5);
     assertEquals(5, ns.top(), "Top of the stack after 1 push should return the single item");
   }
