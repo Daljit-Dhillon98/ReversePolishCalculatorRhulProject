@@ -22,7 +22,7 @@ class TestRevPolish {
    */
   void testEmptyExpression() {
     assertThrows(InvalidExpression.class, () -> rp.evaluate(""),
-        "Pop cannot be commited to an empty stack");
+        "Giving evaluate an empty string as a parameter should throw the InvalidExpression exception.");
   }
 
   @Test
@@ -113,5 +113,15 @@ class TestRevPolish {
   void testDefaultCase() throws InvalidExpression {
     assertThrows(InvalidExpression.class, () -> rp.evaluate("10 5 )"),
         "A string with an unsuitable symbol should throw the InvalidExpression exception.");
+  }
+
+  @Test
+  /*
+   * Test 11 changed the check for potential null parameters from 'expr.equals(null)' to 
+   * 'expr == null'.
+   */
+  void testNullExpression() throws InvalidExpression {
+    assertThrows(InvalidExpression.class, () -> rp.evaluate(null),
+        "Giving evaluate null as a parameter should result in the InvalidExpression error being thrown.");
   }
 }
