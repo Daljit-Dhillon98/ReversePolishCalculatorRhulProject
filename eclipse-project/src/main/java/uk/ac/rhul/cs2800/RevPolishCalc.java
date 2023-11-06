@@ -45,6 +45,13 @@ public class RevPolishCalc {
           this.numST.push(numST.pop() - secondNumber);
           break;
         }
+        case DIVIDE: {
+          float secondNumber = numST.pop();
+          // Need to store the first pop separately, as this should be the number
+          // that takes away during the calculation.
+          this.numST.push(numST.pop()/secondNumber);
+          break;
+        }
 
         default: {
           throw new InvalidExpression("Incompatible operator; please re-type the expression");
