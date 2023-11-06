@@ -6,45 +6,52 @@ import application.InvalidExpression;
 public class RevPolishCalc {
 
   protected NumStack numST = null;
-  //Declared protected to allow NumStack methods to be called on RevPolishCalc
+  // Declared protected to allow NumStack methods to be called on RevPolishCalc
   // instances.
   protected Symbol check;
 
   public float evaluate(String expr) throws InvalidExpression {
-    if(expr.equals(null) || expr.equals("")) {
+    if (expr.equals(null) || expr.equals("")) {
       throw new InvalidExpression("Operation cannot be performed on empty/null String");
     }
-    
+
     numST = new NumStack();
     Scanner in = new Scanner(expr);
-    
-    while(in.hasNext()) {
-      if(in.hasNextFloat()) {
+
+    while (in.hasNext()) {
+      if (in.hasNextFloat()) {
         this.numST.push(in.nextFloat());
         continue;
         // Needed to skip iteration of loop when a float is pushed.
       }
-      
+
       String operator = in.next();
       check = Symbol.INVALID;
-      
-      for(Symbol cycle: Symbol.values()) {
-        if(cycle.toString().equals(operator)) {
+
+      for (Symbol cycle : Symbol.values()) {
+        if (cycle.toString().equals(operator)) {
           check = cycle;
         }
       }
-      switch(check) {
-        case PLUS:{
+      switch (check) {
+        case PLUS: {
           this.numST.push(numST.pop() + numST.pop());
           break;
         }
-        
+        case MINUS: {
+          float secondNumber = numST.pop();
+          // Need to store the first pop separately, as this should be the number
+          // that takes away during the calculation.
+          this.numST.push(numST.pop() - secondNumber);
+          break;
+        }
+
         default: {
           throw new InvalidExpression("Incompatible operator; please re-type the expression");
         }
       }
     }
-    
+
     in.close();
     return numST.pop();
   }
