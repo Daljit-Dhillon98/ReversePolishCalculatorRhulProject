@@ -66,7 +66,7 @@ class TestRevPolish {
   @Test
   /*
    * Test 6 added MINUS case to the switch block which stores the subtraction as a Entry in the
-   * NumStack class. During the calculation, two pops are done to extrapolate the values needed for
+   * NumStack stack. During the calculation, two pops are done to extrapolate the values needed for
    * the calculation. The first pop is done separately and stored in a variable to ensure the
    * subtraction is done correctly.
    */
@@ -78,10 +78,20 @@ class TestRevPolish {
   @Test
   /*
    * Test 7 added DIVIDE case to the switch block which stores the division as a Entry in the
-   * NumStack class.
+   * NumStack stack.
    */
   void testCaseDivide() throws InvalidExpression {
     assertEquals(3, rp.evaluate("12 4 /"),
         "The evaluate method should return a float value 3 with the given parameter.");
+  }
+  
+  @Test
+  /*
+   * Test 8 added TIME case to the switch block which stores the multiplication as a Entry
+   * in the NumStack stack.
+   */
+  void testCaseTime() throws InvalidExpression {
+    assertEquals(50, rp.evaluate("10 5 *"),
+        "The evaluate method should return a float value 50 with the given parameter.");
   }
 }
