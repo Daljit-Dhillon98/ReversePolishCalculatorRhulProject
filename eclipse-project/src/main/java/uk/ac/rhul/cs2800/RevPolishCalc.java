@@ -33,10 +33,20 @@ public class RevPolishCalc {
           check = cycle;
         }
       }
+      switch(check) {
+        case PLUS:{
+          this.numST.push(numST.pop() + numST.pop());
+          break;
+        }
+        
+        default: {
+          throw new InvalidExpression("Incompatible operator; please re-type the expression");
+        }
+      }
     }
     
     in.close();
-    return 0;
+    return numST.pop();
   }
 
 }
