@@ -26,39 +26,52 @@ class TestRevPolish {
 
   @Test
   /*
-   * Test 2 Created instances of the NumStack and Scanner variables to be used
-   * in the RevPolishCalc class. Implemented a while loop that pushes float values
-   * onto the NumStack if the current segment of the string expression is a number.
+   * Test 2 Created instances of the NumStack and Scanner variables to be used in the RevPolishCalc
+   * class. Implemented a while loop that pushes float values onto the NumStack if the current
+   * segment of the string expression is a number.
    * 
-   * Test 5 updated test to now throw exception as a series of numbers with no symbol
-   * will result in an error.
+   * Test 5 updated test to now throw exception as a series of numbers with no symbol will result in
+   * an error.
    */
   void testPushExpression() throws InvalidExpression {
     rp.evaluate("10 2 3");
     assertThrows(InvalidExpression.class, () -> rp.evaluate(""),
         "A string that does not end with a symbol will result in an invalid expression");
   }
-  
+
   @Test
   /*
-   * Test 3 added a for loop which cycles through the values of the symbol enum to determine
-   * what the symbol value in the expr string is. Needed to add a continue statement in
-   * the while loop to avoid excess iterations.
+   * Test 3 added a for loop which cycles through the values of the symbol enum to determine what
+   * the symbol value in the expr string is. Needed to add a continue statement in the while loop to
+   * avoid excess iterations.
    */
   void testExpressionSymbol() throws InvalidExpression {
     rp.evaluate("5 3 +");
-    assertEquals(Symbol.PLUS, rp.check, "The value of check in rp should be Symbol.Plus after running the evaluate method.");
+    assertEquals(Symbol.PLUS, rp.check,
+        "The value of check in rp should be Symbol.Plus after running the evaluate method.");
   }
 
   @Test
   /*
-   * Test 4 added a switch block which takes the 'check' symbol variable and executes a block
-   * of code corresponding to it's value. Implemented the PLUS condition, which pushes the
-   * addition of two pops of the NumStack onto the NumStack. The evaluate method now
-   * returns a pop on the NumStack, which holds the expected value of the string as
-   * a reverse polish calculation.
+   * Test 4 added a switch block which takes the 'check' symbol variable and executes a block of
+   * code corresponding to it's value. Implemented the PLUS condition, which pushes the addition of
+   * two pops of the NumStack onto the NumStack. The evaluate method now returns a pop on the
+   * NumStack, which holds the expected value of the string as a reverse polish calculation.
    */
   void testCasePlus() throws InvalidExpression {
-    assertEquals(9, rp.evaluate("4 5 +"), "The evaluate method should return a float value 9 with the given parameter.");
+    assertEquals(9, rp.evaluate("4 5 +"),
+        "The evaluate method should return a float value 9 with the given parameter.");
+  }
+
+  @Test
+  /*
+   * Test 6 added MINUS case to the switch block which stores the subtraction as a Entry
+   * in the NumStack class. During the calculation, two pops are done to extrapolate the
+   * values needed for the calculation. The first pop is done separately and stored in 
+   * a variable to ensure the subtraction is done correctly.
+   */
+  void testCaseMinus() throws InvalidExpression {
+    assertEquals(-1, rp.evaluate("4 5 -"),
+        "The evaluate method should return a float value -1 with the given parameter.");
   }
 }
