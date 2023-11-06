@@ -29,10 +29,14 @@ class TestRevPolish {
    * Test 2 Created instances of the NumStack and Scanner variables to be used
    * in the RevPolishCalc class. Implemented a while loop that pushes float values
    * onto the NumStack if the current segment of the string expression is a number.
+   * 
+   * Test 5 updated test to now throw exception as a series of numbers with no symbol
+   * will result in an error.
    */
   void testPushExpression() throws InvalidExpression {
     rp.evaluate("10 2 3");
-    assertEquals(3, rp.numST.size(), "When given a string containing 3 numbers, the NumStack within the RevPolishCalc instance should have a size of 3");
+    assertThrows(InvalidExpression.class, () -> rp.evaluate(""),
+        "A string that does not end with a symbol will result in an invalid expression");
   }
   
   @Test
@@ -46,4 +50,15 @@ class TestRevPolish {
     assertEquals(Symbol.PLUS, rp.check, "The value of check in rp should be Symbol.Plus after running the evaluate method.");
   }
 
+  @Test
+  /*
+   * Test 4 added a switch block which takes the 'check' symbol variable and executes a block
+   * of code corresponding to it's value. Implemented the PLUS condition, which pushes the
+   * addition of two pops of the NumStack onto the NumStack. The evaluate method now
+   * returns a pop on the NumStack, which holds the expected value of the string as
+   * a reverse polish calculation.
+   */
+  void testCasePlus() throws InvalidExpression {
+    assertEquals(9, rp.evaluate("4 5 +"), "The evaluate method should return a float value 9 with the given parameter.");
+  }
 }
