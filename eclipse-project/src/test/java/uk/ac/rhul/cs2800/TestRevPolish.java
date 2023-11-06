@@ -65,13 +65,23 @@ class TestRevPolish {
 
   @Test
   /*
-   * Test 6 added MINUS case to the switch block which stores the subtraction as a Entry
-   * in the NumStack class. During the calculation, two pops are done to extrapolate the
-   * values needed for the calculation. The first pop is done separately and stored in 
-   * a variable to ensure the subtraction is done correctly.
+   * Test 6 added MINUS case to the switch block which stores the subtraction as a Entry in the
+   * NumStack class. During the calculation, two pops are done to extrapolate the values needed for
+   * the calculation. The first pop is done separately and stored in a variable to ensure the
+   * subtraction is done correctly.
    */
   void testCaseMinus() throws InvalidExpression {
     assertEquals(-1, rp.evaluate("4 5 -"),
         "The evaluate method should return a float value -1 with the given parameter.");
+  }
+
+  @Test
+  /*
+   * Test 7 added DIVIDE case to the switch block which stores the division as a Entry in the
+   * NumStack class.
+   */
+  void testCaseDivide() throws InvalidExpression {
+    assertEquals(3, rp.evaluate("12 4 /"),
+        "The evaluate method should return a float value 3 with the given parameter.");
   }
 }
