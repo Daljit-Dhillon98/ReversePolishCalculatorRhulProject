@@ -5,5 +5,15 @@ package application;
  */
 
 public class InvalidExpression extends Exception {
+  private static final long serialVersionUID = 1L;
+
+  /**
+   * Allows for customisation of the error message.
+   *
+   * @param msg the error message to be returned to the user
+   */
+  public InvalidExpression(String msg) {
+    super(msg);
+  }
 
 }
