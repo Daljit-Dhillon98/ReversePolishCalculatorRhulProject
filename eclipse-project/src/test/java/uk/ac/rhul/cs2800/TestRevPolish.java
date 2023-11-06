@@ -36,6 +36,11 @@ class TestRevPolish {
   }
   
   @Test
+  /*
+   * Test 3 added a for loop which cycles through the values of the symbol enum to determine
+   * what the symbol value in the expr string is. Needed to add a continue statement in
+   * the while loop to avoid excess iterations.
+   */
   void testExpressionSymbol() throws InvalidExpression {
     rp.evaluate("5 3 +");
     assertEquals(Symbol.PLUS, rp.check, "The value of check in rp should be Symbol.Plus after running the evaluate method.");
