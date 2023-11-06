@@ -2,7 +2,6 @@ package uk.ac.rhul.cs2800;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import java.util.EmptyStackException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import application.InvalidExpression;
@@ -126,6 +125,9 @@ class TestRevPolish {
   }
 
   @Test
+  /*
+   * Test 12 No changes made; done for coverage.
+   */
   void testExampleExpression() throws InvalidExpression {
     assertEquals(63, rp.evaluate("5 6 7 + * 2 -"), "The result of the operation should be 63.");
   }
