@@ -34,5 +34,11 @@ class TestRevPolish {
     rp.evaluate("10 2 3");
     assertEquals(3, rp.numST.size(), "When given a string containing 3 numbers, the NumStack within the RevPolishCalc instance should have a size of 3");
   }
+  
+  @Test
+  void testExpressionSymbol() throws InvalidExpression {
+    rp.evaluate("5 3 +");
+    assertEquals(Symbol.PLUS, rp.check, "The value of check in rp should be Symbol.Plus after running the evaluate method.");
+  }
 
 }
