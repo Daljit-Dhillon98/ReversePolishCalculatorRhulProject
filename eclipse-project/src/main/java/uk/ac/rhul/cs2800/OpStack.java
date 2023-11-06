@@ -14,6 +14,8 @@ import java.util.EmptyStackException;
 
 public class OpStack {
   private final Stack opStack = new Stack();
+  // The stack for storing symbol values. "final" prevents reference
+  // to stack from being reassigned after initialisation.
 
   /**
    * Adds a symbol value as an Entry to the top of the stack.
@@ -51,6 +53,8 @@ public class OpStack {
     try {
       return this.opStack.pop().getSymbol();
     } catch (BadType e) {
+      // Unreachable exception; signature of push(symbol) forces this.
+      // Needs to return an invalid symbol value to let class compile.
       return Symbol.INVALID;
     }
   }
@@ -72,6 +76,8 @@ public class OpStack {
     try {
       return this.opStack.top().getSymbol();
     } catch (BadType e) {
+      // Unreachable exception; signature of push(symbol) forces this.
+      // Needs to return an invalid symbol value to let class compile.
       return Symbol.INVALID;
     }
   }
