@@ -52,6 +52,10 @@ public class RevPolishCalc {
           this.numST.push(numST.pop()/secondNumber);
           break;
         }
+        case TIME: {
+          this.numST.push(numST.pop() * numST.pop());
+          break;
+        }
 
         default: {
           throw new InvalidExpression("Incompatible operator; please re-type the expression");
