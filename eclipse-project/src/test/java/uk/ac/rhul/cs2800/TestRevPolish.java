@@ -2,6 +2,7 @@ package uk.ac.rhul.cs2800;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.util.EmptyStackException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import application.InvalidExpression;
@@ -34,8 +35,7 @@ class TestRevPolish {
    * an error.
    */
   void testPushExpression() throws InvalidExpression {
-    rp.evaluate("10 2 3");
-    assertThrows(InvalidExpression.class, () -> rp.evaluate(""),
+    assertThrows(InvalidExpression.class, () -> rp.evaluate("10 2 3"),
         "A string that does not end with a symbol will result in an invalid expression");
   }
 
@@ -84,14 +84,25 @@ class TestRevPolish {
     assertEquals(3, rp.evaluate("12 4 /"),
         "The evaluate method should return a float value 3 with the given parameter.");
   }
-  
+
   @Test
   /*
-   * Test 8 added TIME case to the switch block which stores the multiplication as a Entry
-   * in the NumStack stack.
+   * Test 8 added TIME case to the switch block which stores the multiplication as a Entry in the
+   * NumStack stack.
    */
   void testCaseTime() throws InvalidExpression {
     assertEquals(50, rp.evaluate("10 5 *"),
         "The evaluate method should return a float value 50 with the given parameter.");
+  }
+
+  @Test
+  /*
+   * Test 9 added a check after the while loop to see the size of the NumStack. When given a
+   * balanced expression, the NumStack should be empty. Throws the InvalidExpression exception in
+   * the case of the size being greater than 0.
+   */
+  void testImproperExpression() throws InvalidExpression {
+    assertThrows(InvalidExpression.class, () -> rp.evaluate("10 5 3 *"),
+        "A string with more than 2 numbers per symbol should return as unbalanced.");
   }
 }
