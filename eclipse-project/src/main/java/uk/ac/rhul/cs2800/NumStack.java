@@ -23,7 +23,7 @@ public class NumStack {
    * <p>Makes use of the push method from the base Stack class
    * to make the implementation easier.
    * 
-   * @param f the float to be pushed to the top of the stack
+   * @param f the float to be pushed as an Entry to the top of the stack
    */
   public void push(float f) {
     this.numStack.push(new Entry(f));
