@@ -8,6 +8,7 @@ public class RevPolishCalc {
   protected NumStack numST = null;
   //Declared protected to allow NumStack methods to be called on RevPolishCalc
   // instances.
+  protected Symbol check;
 
   public float evaluate(String expr) throws InvalidExpression {
     if(expr.equals(null) || expr.equals("")) {
@@ -20,8 +21,20 @@ public class RevPolishCalc {
     while(in.hasNext()) {
       if(in.hasNextFloat()) {
         this.numST.push(in.nextFloat());
+        continue;
+        // Needed to skip iteration of loop when a float is pushed.
+      }
+      
+      String operator = in.next();
+      check = Symbol.INVALID;
+      
+      for(Symbol cycle: Symbol.values()) {
+        if(cycle.toString().equals(operator)) {
+          check = cycle;
+        }
       }
     }
+    
     in.close();
     return 0;
   }
