@@ -49,7 +49,7 @@ public class RevPolishCalc {
           float secondNumber = numST.pop();
           // Need to store the first pop separately, as this should be the number
           // that takes away during the calculation.
-          this.numST.push(numST.pop()/secondNumber);
+          this.numST.push(numST.pop() / secondNumber);
           break;
         }
         case TIME: {
@@ -58,13 +58,22 @@ public class RevPolishCalc {
         }
 
         default: {
-          throw new InvalidExpression("Incompatible operator; please re-type the expression");
+          throw new InvalidExpression(
+              "Incompatible operator; please correct the expression: " + expr);
         }
       }
     }
 
     in.close();
-    return numST.pop();
+    float calculation = numST.pop();
+    
+    if (numST.size() != 0) {
+      throw new InvalidExpression(
+          "Improper expression given; please correct the expression: " + expr);
+    }
+    //Ensures expr does not have more than 2 numbers per symbol.
+
+    return calculation;
   }
 
 }
