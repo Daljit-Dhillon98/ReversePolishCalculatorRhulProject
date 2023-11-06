@@ -105,4 +105,13 @@ class TestRevPolish {
     assertThrows(InvalidExpression.class, () -> rp.evaluate("10 5 3 *"),
         "A string with more than 2 numbers per symbol should return as unbalanced.");
   }
+
+  @Test
+  /*
+   * Test 10 added a test to check the result of the default case.
+   */
+  void testDefaultCase() throws InvalidExpression {
+    assertThrows(InvalidExpression.class, () -> rp.evaluate("10 5 )"),
+        "A string with an unsuitable symbol should throw the InvalidExpression exception.");
+  }
 }
