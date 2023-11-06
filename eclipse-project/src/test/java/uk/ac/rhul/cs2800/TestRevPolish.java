@@ -117,11 +117,16 @@ class TestRevPolish {
 
   @Test
   /*
-   * Test 11 changed the check for potential null parameters from 'expr.equals(null)' to 
-   * 'expr == null'.
+   * Test 11 changed the check for potential null parameters from 'expr.equals(null)' to 'expr ==
+   * null'.
    */
   void testNullExpression() throws InvalidExpression {
     assertThrows(InvalidExpression.class, () -> rp.evaluate(null),
         "Giving evaluate null as a parameter should result in the InvalidExpression error being thrown.");
+  }
+
+  @Test
+  void testExampleExpression() throws InvalidExpression {
+    assertEquals(63, rp.evaluate("5 6 7 + * 2 -"), "The result of the operation should be 63.");
   }
 }
