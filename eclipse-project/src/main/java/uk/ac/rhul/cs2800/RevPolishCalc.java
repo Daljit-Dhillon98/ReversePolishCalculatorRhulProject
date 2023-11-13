@@ -1,7 +1,7 @@
 package uk.ac.rhul.cs2800;
 
-import java.util.Scanner;
 import application.InvalidExpression;
+import java.util.Scanner;
 
 /**
  * A class implementing the reverse polish notation through the NumStack class.
