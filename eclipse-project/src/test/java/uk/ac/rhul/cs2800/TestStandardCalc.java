@@ -41,13 +41,25 @@ class TestStandardCalc {
 
   @Test
   /*
-   * Test 4 implemented a StringBuilder that currently appends digits to the String if
-   * the current token is a digit and should be expected to be a number.
+   * Test 4 implemented a StringBuilder that currently appends digits to the String if the current
+   * token is a digit and should be expected to be a number.
    */
   void testStringBuilder() throws InvalidExpression {
     sc.evaluate("6 1 9");
     assertEquals("9 ", sc.revPolExpr.toString(),
         "The StringBuilder should return the head of the list.");
+  }
+
+  @Test
+  /*
+   * Test 5 added a protected variable that stores the symbol found through evaluate.
+   * The symbol is determined by a for loop comparing the string values of each symbol
+   * possibility with the current token. 
+   */
+  void testSymbolCheck() throws InvalidExpression {
+    sc.evaluate("6 1 *");
+    assertEquals(Symbol.TIME, sc.check,
+        "The symbol given to evaluate should return as Symbol.TIME");
   }
 
 }
