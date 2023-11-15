@@ -18,12 +18,25 @@ class TestStandardCalc {
    * Test 1 set the StrStack to be used that will hold the expr in reverse; needed for
    * Djikstra's shunting algorithm. Added a Scanner and while loop which will push the
    * items to the stack in reverse.
+   * 
+   * Test 3 adjusted test for updates StandardCalc class; can no longer do pops on the
+   * revStandard stack for tests as setting the token value will make the evaluate method
+   * leave it at a size of 0. Done to avoid EmptyStackException.
    */
   void testReverseExpr() throws InvalidExpression {
     sc.evaluate("1 2 3");
-    assertEquals("3", sc.revStandard.pop().toString(), "Head item should be 3.");
-    assertEquals("2", sc.revStandard.pop().toString(), "Head item should be 3.");
-    assertEquals("1", sc.revStandard.pop().toString(), "Head item should be 3.");
+    assertEquals("1", sc.token, "Only value left should be 1.");
+  }
+  
+  @Test
+  /*
+   * Test 2 set a protected variable token which will hold the current digit/operator to 
+   * be looked at during the evaluate method. Made a while loop that only runs when the
+   * StrStack has at least a size of 1, and then pops the stacks value to token.
+   */
+  void testTokenValue() throws InvalidExpression {
+    sc.evaluate("5 4 2");
+    assertEquals("1", sc.token, "Only value left should be 1.");
   }
 
 }
