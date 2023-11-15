@@ -9,6 +9,8 @@ public class StandardCalc {
   protected StrStack revStandard = null;
   protected String token = null;
   protected StringBuilder revPolExpr = null;
+  protected Symbol check = Symbol.INVALID;
+
 
   public float evaluate(String expr) throws InvalidExpression {
     this.revStandard = new StrStack();
@@ -33,6 +35,12 @@ public class StandardCalc {
         isNumber = false;
         // The rules of standard infix dictate that 2 numbers cannot be directly after
         // one another when only separated by a space.
+      }
+      for (Symbol cycle : Symbol.values()) {
+          if(cycle.toString().equals(token)){
+              check = cycle;
+              break;
+          }
       }
     }
     return 0;
