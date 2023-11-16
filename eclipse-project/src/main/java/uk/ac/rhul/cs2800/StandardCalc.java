@@ -8,6 +8,7 @@ public class StandardCalc {
   // Group of protected variables to allow use between uk.ac.rhul.cs2800 package.
   // Used specifically for testing.
   protected StrStack revStandard = null;
+  protected StrStack correctOrder = null;
   protected String token = null;
   protected StringBuilder revPolExpr = null;
   protected OpStack values = null;
@@ -19,7 +20,8 @@ public class StandardCalc {
     // The stack which will hold expr in reverse; needed for Djikstra's shunting algorithm.
     this.values = new OpStack();
     this.rp = new RevPolishCalc();
-    @SuppressWarnings("resource")
+    this.correctOrder = new StrStack();
+    // Needed to 'fix' the order in which items appear on the stack. Easier to work with.
     Scanner in = new Scanner(expr);
     in.useDelimiter("(?<=\\D)(?=\\d)|(?=\\D)|(?<=\\d)(?=\\D)");
     // Prevents tokens such as "2)" being seen as 1 item to be pushed on the StrStack.
@@ -27,14 +29,19 @@ public class StandardCalc {
     while (in.hasNext()) {
       this.revStandard.push(in.next());
     }
+    in.close();
+
+    while (this.revStandard.size() > 0) {
+      this.correctOrder.push(this.revStandard.pop());
+    }
 
     boolean isNumber = true;
     // Help determine which methods should be run on the current token.
     revPolExpr = new StringBuilder();
     // The string that will be passed to the RevPolishCalc class to be operated on.
 
-    while (this.revStandard.size() >= 1) {
-      token = this.revStandard.pop();
+    while (this.correctOrder.size() >= 1) {
+      token = this.correctOrder.pop();
 
       if (Character.isDigit(token.charAt(0)) && isNumber) {
         revPolExpr.append(token + " ");
@@ -52,10 +59,10 @@ public class StandardCalc {
         switch (check) {
           case INVALID:
             break;
-          case LEFT_BRACKET:
+          case RIGHT_BRACKET:
             try {
               Symbol nextOperator = values.pop();
-              while (nextOperator != Symbol.RIGHT_BRACKET) {
+              while (nextOperator != Symbol.LEFT_BRACKET) {
                 revPolExpr.append(nextOperator.toString() + " ");
                 nextOperator = values.pop();
               }
