@@ -44,8 +44,7 @@ class TestStandardCalc {
    * Test 4 implemented a StringBuilder that currently appends digits to the String if the current
    * token is a digit and should be expected to be a number.
    * 
-   * Test 7 updated to expect equals to fully reverse String as the number flag is correctly
-   * reset.
+   * Test 7 updated to expect equals to fully reverse String as the number flag is correctly reset.
    */
   void testStringBuilder() throws InvalidExpression {
     sc.evaluate("6 1 9");
@@ -55,27 +54,38 @@ class TestStandardCalc {
 
   @Test
   /*
-   * Test 5 added a protected variable that stores the symbol found through evaluate.
-   * The symbol is determined by a for loop comparing the string values of each symbol
-   * possibility with the current token. 
+   * Test 5 added a protected variable that stores the symbol found through evaluate. The symbol is
+   * determined by a for loop comparing the string values of each symbol possibility with the
+   * current token.
    * 
-   * Test 7 had to change the comparison value in the test to values.pop as check was
-   * no longer being used as a protected variable.
+   * Test 7 had to change the comparison value in the test to values.pop as check was no longer
+   * being used as a protected variable.
    */
   void testSymbolCheck() throws InvalidExpression {
-    sc.evaluate("6 1 *");
+    sc.evaluate("6 * 1");
     assertEquals(Symbol.TIME, sc.values.pop(),
         "The symbol given to evaluate should return as Symbol.TIME");
   }
-  
+
   @Test
   /*
-   * Test 6 Added a switch block and implemented a default case to store the current
-   * symbol into the OpStack.
+   * Test 6 Added a switch block and implemented a default case to store the current symbol into the
+   * OpStack.
    */
   void testDefaultCase() throws InvalidExpression {
     sc.evaluate("62 * (3 * 2)");
     assertEquals("*", sc.values.pop().toString(), ("Should append operators to OpStack."));
+  }
+
+  @Test
+  /*
+   * Test 8 Added a case for when Left brackets are found which will start a sequence to append all
+   * operators in the OpStack before a left bracket is found.
+   */
+  void testCaseLeftBracket() throws InvalidExpression {
+    sc.evaluate("62 * (3 * 2)");
+    assertEquals("2 3 * 62 ", sc.revPolExpr.toString(),
+        ("Append all numbers in a given string, along with any operators within any brackets."));
   }
 
 }
