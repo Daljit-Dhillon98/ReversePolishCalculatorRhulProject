@@ -34,8 +34,8 @@ class TestStandardCalc {
   /*
    * Test 2 set a protected variable token which will hold the current digit/operator to be looked
    * at during the evaluate method. Made a while loop that only runs when the StrStack has at least
-   * a size of 1, and then pops the stacks value to token.
-   * Test 11 updated to fit StandardCalc format.
+   * a size of 1, and then pops the stacks value to token. Test 11 updated to fit StandardCalc
+   * format.
    */
   void testTokenValue() throws InvalidExpression {
     sc.evaluate("5 + 4 + 2");
@@ -65,8 +65,8 @@ class TestStandardCalc {
    * Test 7 had to change the comparison value in the test to values.pop as check was no longer
    * being used as a protected variable.
    * 
-   * Test 13 updated to test result of expression, rather than just the OpStack containing
-   * the * symbol.
+   * Test 13 updated to test result of expression, rather than just the OpStack containing the *
+   * symbol.
    */
   void testSymbolCheck() throws InvalidExpression {
     assertEquals(6, sc.evaluate("6 * 1"),
@@ -81,7 +81,7 @@ class TestStandardCalc {
    * Test 14 updated to show result of calculation.
    */
   void testDefaultCase() throws InvalidExpression {
-    
+
     assertEquals(372, sc.evaluate("62 * (3 * 2)"), ("Argument String should result in 372"));
   }
 
@@ -101,11 +101,23 @@ class TestStandardCalc {
   @Test
   /*
    * Test 9 Added a while loop which adds the remaining operators in the OpStack to the
-   * StringBuilder string. Throws the InvalidExpression if any brackets are remaining
-   * in the OpStack as this is caused by an improper expression given.
+   * StringBuilder string. Throws the InvalidExpression if any brackets are remaining in the OpStack
+   * as this is caused by an improper expression given.
    */
   void testRemainingOperators() throws InvalidExpression {
-    assertEquals(400, sc.evaluate("100 * (2 * 2)"),
-        ("Should result in correct calculation"));
+    assertEquals(400, sc.evaluate("100 * (2 * 2)"), ("Should result in correct calculation"));
+  }
+
+  @Test
+  /*
+   * Test 16 implemented another StrStack which holds the values of expr in the correct
+   * order. Needed to hold the values in the correct order otherwise complex standard
+   * infix expressions were handled incorrectly.
+   */
+  void testUmlExample() throws InvalidExpression {
+    sc.evaluate("( 5 * ( 6 + 7 ) ) - 2 ");
+    System.out.println(sc.revPolExpr);
+    assertEquals(63, sc.evaluate("( 5 * ( 6 + 7 ) ) - 2 "),
+        "Should result in 63, as per the example given.");
   }
 }
