@@ -43,10 +43,13 @@ class TestStandardCalc {
   /*
    * Test 4 implemented a StringBuilder that currently appends digits to the String if the current
    * token is a digit and should be expected to be a number.
+   * 
+   * Test 7 updated to expect equals to fully reverse String as the number flag is correctly
+   * reset.
    */
   void testStringBuilder() throws InvalidExpression {
     sc.evaluate("6 1 9");
-    assertEquals("9 ", sc.revPolExpr.toString(),
+    assertEquals("9 1 6 ", sc.revPolExpr.toString(),
         "The StringBuilder should return the head of the list.");
   }
 
@@ -60,6 +63,16 @@ class TestStandardCalc {
     sc.evaluate("6 1 *");
     assertEquals(Symbol.TIME, sc.check,
         "The symbol given to evaluate should return as Symbol.TIME");
+  }
+  
+  @Test
+  /*
+   * Test 6 Added a switch block and implemented a default case to store the current
+   * symbol into the OpStack.
+   */
+  void testCaseLeftBracket() throws InvalidExpression {
+    sc.evaluate("62 * (3 * 2)");
+    assertEquals("*", sc.values.pop().toString(), ("Should convert standard to postfix"));
   }
 
 }
