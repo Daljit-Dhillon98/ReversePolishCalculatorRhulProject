@@ -10,7 +10,6 @@ public class StandardCalc {
   protected StrStack revStandard = null;
   protected String token = null;
   protected StringBuilder revPolExpr = null;
-  protected Symbol check = Symbol.INVALID;
   protected OpStack values = null;
 
 
@@ -20,6 +19,8 @@ public class StandardCalc {
     this.values = new OpStack();
     @SuppressWarnings("resource")
     Scanner in = new Scanner(expr);
+    in.useDelimiter("(?<=\\D)(?=\\d)|(?=\\D)|(?<=\\d)(?=\\D)");
+    // Prevents tokens such as "2)" being seen as 1 item to be pushed on the StrStack.
 
     while (in.hasNext()) {
       this.revStandard.push(in.next());
@@ -38,18 +39,14 @@ public class StandardCalc {
         isNumber = false;
         // The rules of standard infix dictate that 2 numbers cannot be directly after
         // one another when only separated by a space.
-      }
-      else {
+      } else {
+        Symbol check = Symbol.INVALID;
         for (Symbol cycle : Symbol.values()) {
           if (cycle.toString().equals(token)) {
             check = cycle;
-            break;
-          }
-        }
-        switch (check) {
-          default:
             values.push(check);
             break;
+          }
         }
       }
       isNumber = true;
