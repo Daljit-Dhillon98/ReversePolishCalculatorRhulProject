@@ -44,12 +44,29 @@ public class StandardCalc {
         for (Symbol cycle : Symbol.values()) {
           if (cycle.toString().equals(token)) {
             check = cycle;
-            values.push(check);
             break;
           }
         }
+        switch (check) {
+          case INVALID:
+            break;
+          case LEFT_BRACKET:
+            try {
+              Symbol nextOperator = values.pop();
+              while (nextOperator != Symbol.RIGHT_BRACKET) {
+                revPolExpr.append(nextOperator.toString() + " ");
+                nextOperator = values.pop();
+              }
+            } catch (EmptyStackException e) {
+              throw new InvalidExpression("Mismatched parentheses");
+            }
+            break;
+          default:
+            values.push(check);
+            break;
+        }
+        isNumber = true;
       }
-      isNumber = true;
     }
     return 0;
 
