@@ -1,5 +1,6 @@
 package uk.ac.rhul.cs2800;
 
+import java.util.EmptyStackException;
 import java.util.Scanner;
 import application.InvalidExpression;
 
@@ -10,11 +11,13 @@ public class StandardCalc {
   protected String token = null;
   protected StringBuilder revPolExpr = null;
   protected Symbol check = Symbol.INVALID;
+  protected OpStack values = null;
 
 
   public float evaluate(String expr) throws InvalidExpression {
     this.revStandard = new StrStack();
     // The stack which will hold expr in reverse; needed for Djikstra's shunting algorithm.
+    this.values = new OpStack();
     @SuppressWarnings("resource")
     Scanner in = new Scanner(expr);
 
@@ -36,12 +39,20 @@ public class StandardCalc {
         // The rules of standard infix dictate that 2 numbers cannot be directly after
         // one another when only separated by a space.
       }
-      for (Symbol cycle : Symbol.values()) {
-          if(cycle.toString().equals(token)){
-              check = cycle;
-              break;
+      else {
+        for (Symbol cycle : Symbol.values()) {
+          if (cycle.toString().equals(token)) {
+            check = cycle;
+            break;
           }
+        }
+        switch (check) {
+          default:
+            values.push(check);
+            break;
+        }
       }
+      isNumber = true;
     }
     return 0;
 
