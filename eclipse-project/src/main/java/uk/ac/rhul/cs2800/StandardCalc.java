@@ -11,12 +11,14 @@ public class StandardCalc {
   protected String token = null;
   protected StringBuilder revPolExpr = null;
   protected OpStack values = null;
+  private RevPolishCalc rp = null;
 
 
   public float evaluate(String expr) throws InvalidExpression {
     this.revStandard = new StrStack();
     // The stack which will hold expr in reverse; needed for Djikstra's shunting algorithm.
     this.values = new OpStack();
+    this.rp = new RevPolishCalc();
     @SuppressWarnings("resource")
     Scanner in = new Scanner(expr);
     in.useDelimiter("(?<=\\D)(?=\\d)|(?=\\D)|(?<=\\d)(?=\\D)");
@@ -68,7 +70,20 @@ public class StandardCalc {
         isNumber = true;
       }
     }
-    return 0;
+
+    while (values.size() > 0) {
+      Symbol nextOperator;
+      try {
+        nextOperator = values.pop();
+      } catch (EmptyStackException e) {
+        throw new InvalidExpression("Mismatched parentheses");
+      }
+      if (nextOperator == Symbol.LEFT_BRACKET || nextOperator == Symbol.RIGHT_BRACKET) {
+        throw new InvalidExpression("Mismatched parentheses");
+      }
+      revPolExpr.append(nextOperator.toString() + " ");
+    }
+    return rp.evaluate(revPolExpr.toString());
 
   }
 }
