@@ -58,10 +58,13 @@ class TestStandardCalc {
    * Test 5 added a protected variable that stores the symbol found through evaluate.
    * The symbol is determined by a for loop comparing the string values of each symbol
    * possibility with the current token. 
+   * 
+   * Test 7 had to change the comparison value in the test to values.pop as check was
+   * no longer being used as a protected variable.
    */
   void testSymbolCheck() throws InvalidExpression {
     sc.evaluate("6 1 *");
-    assertEquals(Symbol.TIME, sc.check,
+    assertEquals(Symbol.TIME, sc.values.pop(),
         "The symbol given to evaluate should return as Symbol.TIME");
   }
   
@@ -70,9 +73,9 @@ class TestStandardCalc {
    * Test 6 Added a switch block and implemented a default case to store the current
    * symbol into the OpStack.
    */
-  void testCaseLeftBracket() throws InvalidExpression {
+  void testDefaultCase() throws InvalidExpression {
     sc.evaluate("62 * (3 * 2)");
-    assertEquals("*", sc.values.pop().toString(), ("Should convert standard to postfix"));
+    assertEquals("*", sc.values.pop().toString(), ("Should append operators to OpStack."));
   }
 
 }
