@@ -15,16 +15,17 @@ class TestStandardCalc {
 
   @Test
   /*
-   * Test 1 Implemented a scanner which makes use of delimiters to handle expressions where
-   * symbols are right next to numbers. Made a StrStack which holds each 'next' of the 
-   * Scanner.
+   * Test 1 Implemented a scanner which makes use of delimiters to handle expressions where symbols
+   * are right next to numbers. Made a StrStack which holds each 'next' of the Scanner.
+   * 
+   * Test 2 Implemented another stack (correctOrder), which the first stack (revStandard) pushes to.
+   * Done to make future operations easier. Removed revStandard pops during testing.
    */
-  void testPushExprToStack() throws InvalidExpression {
+  void testCorrectOrderofStack() throws InvalidExpression {
     sc.evaluate("1 +2");
-    assertEquals("2", sc.revStandard.pop(), "Head should be 2.");
-    assertEquals("+", sc.revStandard.pop(), "Head should be +.");
-    assertEquals(" ", sc.revStandard.pop(), "Head should be whitespace.");
-    assertEquals("1", sc.revStandard.pop(), "Head should be 1.");
+    assertEquals("1", sc.correctOrder.pop(), "Head should be 1.");
+    assertEquals(" ", sc.correctOrder.pop(), "Head should be whitespace.");
+    assertEquals("+", sc.correctOrder.pop(), "Head should be +.");
+    assertEquals("2", sc.correctOrder.pop(), "Head should be 2.");
   }
-
 }
