@@ -48,15 +48,25 @@ class TestStandardCalc {
 
   @Test
   /*
-   * Test 5 Implemented a case for a right bracket being detected which pops the OpStack
-   * and attempts to append the value to the stringBuilder. This will happen until a left
-   * bracket is met, indicating the end of this specific pair of brackets. If the empty
-   * stack exception is thrown this means that the given expression was invalid.
+   * Test 5 Implemented a case for a right bracket being detected which pops the OpStack and
+   * attempts to append the value to the stringBuilder. This will happen until a left bracket is
+   * met, indicating the end of this specific pair of brackets. If the empty stack exception is
+   * thrown this means that the given expression was invalid.
    */
   void testCaseRightBracket() throws InvalidExpression {
     sc.evaluate("1 + 2 - (3 + 1)");
     assertEquals("1 2 3 1 + ", sc.revPolExpr.toString(),
         "Currently the evaluate method should append all the digits in the given expression "
             + "to the built string along with any operators found within brackets.");
+  }
+
+  @Test
+  /*
+   * Test 6
+   */
+  void testRemainingOperators() throws InvalidExpression {
+    sc.evaluate("1 + (2 - 1)");
+    assertEquals("1 2 1 - + ", sc.revPolExpr.toString(),
+        "The evaluate method should now fully convert infix to postfix.");
   }
 }
