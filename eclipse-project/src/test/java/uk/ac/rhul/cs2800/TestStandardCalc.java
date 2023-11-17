@@ -62,7 +62,9 @@ class TestStandardCalc {
 
   @Test
   /*
-   * Test 6
+   * Test 6 Implemented a while loop which handles operators remaining in the OpStack.
+   * The while loop will append to revPolExpr if the popped value does not raise the empty
+   * stack exception, nor if it is any bracket.
    */
   void testRemainingOperators() throws InvalidExpression {
     sc.evaluate("1 + (2 - 1)");
