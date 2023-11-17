@@ -79,6 +79,19 @@ public class StandardCalc {
       }
       isNumber = true;
     }
+    
+    while (values.size() > 0) {
+      Symbol nextOperator;
+      try {
+        nextOperator = values.pop();
+      } catch (EmptyStackException e) {
+        throw new InvalidExpression("Mismatched parentheses");
+      }
+      if (nextOperator == Symbol.LEFT_BRACKET || nextOperator == Symbol.RIGHT_BRACKET) {
+        throw new InvalidExpression("Mismatched parentheses");
+      }
+      revPolExpr.append(nextOperator.toString() + " ");
+    }
 
     return 0;
   }
