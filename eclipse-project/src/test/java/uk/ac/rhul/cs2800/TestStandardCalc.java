@@ -32,4 +32,17 @@ class TestStandardCalc {
     assertEquals("1 2 ", sc.revPolExpr.toString(),
         "The stringbuilder should currently only add numbers to revPolExpr");
   }
+
+  @Test
+  /*
+   * Test 4 Implemented a else case after previous if statement that compares extrapolates the
+   * symbol value of the token being looked at. Implemented a switch block in the else branch which
+   * currently deals with INVALID and default cases. In the case of an invalid symbol, break the
+   * switch block and in the default cause push the symbol to the OpStack values.
+   */
+  void testCaseDefaultInvalid() throws InvalidExpression {
+    sc.evaluate("1 + 2");
+    assertEquals(Symbol.PLUS, sc.values.pop(),
+        "The value of check should be the last symbol looked at, in this case Symbol.PLUS.");
+  }
 }
