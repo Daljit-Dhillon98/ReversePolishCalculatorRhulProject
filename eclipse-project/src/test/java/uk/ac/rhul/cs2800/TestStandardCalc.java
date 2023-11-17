@@ -26,11 +26,13 @@ class TestStandardCalc {
    * digit and that the flag isNumber is true and only then appends the value of the Token to the
    * StringBuilder string. Due to the pops done on the correctOrder stack, the previous test had to
    * be amended as it was rendered invalid.
+   * 
+   * Test 7 Updated test to expect correct reverse polish String.
    */
   void testStringBuilder() throws InvalidExpression {
     sc.evaluate("1 + 2");
-    assertEquals("1 2 ", sc.revPolExpr.toString(),
-        "The stringbuilder should currently only add numbers to revPolExpr");
+    assertEquals("1 2 + ", sc.revPolExpr.toString(),
+        "The stringbuilder should return converted reverse polish String.");
   }
 
   @Test
@@ -39,11 +41,14 @@ class TestStandardCalc {
    * symbol value of the token being looked at. Implemented a switch block in the else branch which
    * currently deals with INVALID and default cases. In the case of an invalid symbol, break the
    * switch block and in the default cause push the symbol to the OpStack values.
+   * 
+   * Test 8 Updated test to expect correct reverse polish String as the values OpStack will
+   * no longer have any items left to compare with for tests.
    */
   void testCaseDefaultInvalid() throws InvalidExpression {
     sc.evaluate("1 + 2");
-    assertEquals(Symbol.PLUS, sc.values.pop(),
-        "The value of check should be the last symbol looked at, in this case Symbol.PLUS.");
+    assertEquals("1 2 + ", sc.revPolExpr.toString(),
+        "The stringbuilder should correctly add symbols to the reverse polish String.");
   }
 
   @Test
@@ -52,12 +57,13 @@ class TestStandardCalc {
    * attempts to append the value to the stringBuilder. This will happen until a left bracket is
    * met, indicating the end of this specific pair of brackets. If the empty stack exception is
    * thrown this means that the given expression was invalid.
+   * 
+   * Test 9 Updated test to expect the fully converted reverse polish string.
    */
   void testCaseRightBracket() throws InvalidExpression {
     sc.evaluate("1 + 2 - (3 + 1)");
-    assertEquals("1 2 3 1 + ", sc.revPolExpr.toString(),
-        "Currently the evaluate method should append all the digits in the given expression "
-            + "to the built string along with any operators found within brackets.");
+    assertEquals("1 2 3 1 + - + ", sc.revPolExpr.toString(),
+        "Evaluate method now correclty makes the reverse polish string.");
   }
 
   @Test
