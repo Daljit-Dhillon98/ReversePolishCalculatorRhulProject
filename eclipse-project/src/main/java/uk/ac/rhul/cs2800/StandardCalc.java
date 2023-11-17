@@ -5,12 +5,13 @@ import java.util.EmptyStackException;
 import java.util.Scanner;
 
 public class StandardCalc {
-  protected StrStack revStandard = null;
-  protected StrStack correctOrder = null;
+  private StrStack revStandard = null;
+  private StrStack correctOrder = null;
+  private String token = null;
+  private OpStack values = null;
+  // Above variables declared private to prevent unintended alterations.
   protected StringBuilder revPolExpr = null;
-  protected String token = null;
-  protected OpStack values = null;
-  // Group of protected variables to allow use between uk.ac.rhul.cs2800 package.
+  // Declared protected to allow use between uk.ac.rhul.cs2800 package.
   // Used specifically for testing.
 
   public float evaluate(String expr) throws InvalidExpression {
@@ -27,6 +28,7 @@ public class StandardCalc {
       this.revStandard.push(in.next());
     }
     in.close();
+    // Prevents memory leakage.
 
     while (this.revStandard.size() > 0) {
       this.correctOrder.push(this.revStandard.pop());
@@ -86,9 +88,11 @@ public class StandardCalc {
         nextOperator = values.pop();
       } catch (EmptyStackException e) {
         throw new InvalidExpression("Mismatched parentheses");
+        // Indicates that given expression was mis-typed.
       }
       if (nextOperator == Symbol.LEFT_BRACKET || nextOperator == Symbol.RIGHT_BRACKET) {
         throw new InvalidExpression("Mismatched parentheses");
+        // Indicates that given expression was mis-typed.
       }
       revPolExpr.append(nextOperator.toString() + " ");
     }
