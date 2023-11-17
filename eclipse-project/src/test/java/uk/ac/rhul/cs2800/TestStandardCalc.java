@@ -20,12 +20,16 @@ class TestStandardCalc {
    * 
    * Test 2 Implemented another stack (correctOrder), which the first stack (revStandard) pushes to.
    * Done to make future operations easier. Removed revStandard pops during testing.
+   * 
+   * Test 3 Implemented a StringBuilder which holds the numerical values popped by correctOrder. A
+   * while loop pops correctOrder into a string variable 'token'. This token is checked if it is a
+   * digit and that the flag isNumber is true and only then appends the value of the Token to the
+   * StringBuilder string. Due to the pops done on the correctOrder stack, the previous test had to
+   * be amended as it was rendered invalid.
    */
-  void testCorrectOrderofStack() throws InvalidExpression {
-    sc.evaluate("1 +2");
-    assertEquals("1", sc.correctOrder.pop(), "Head should be 1.");
-    assertEquals(" ", sc.correctOrder.pop(), "Head should be whitespace.");
-    assertEquals("+", sc.correctOrder.pop(), "Head should be +.");
-    assertEquals("2", sc.correctOrder.pop(), "Head should be 2.");
+  void testStringBuilder() throws InvalidExpression {
+    sc.evaluate("1 + 2");
+    assertEquals("1 2 ", sc.revPolExpr.toString(),
+        "The stringbuilder should currently only add numbers to revPolExpr");
   }
 }
