@@ -1,6 +1,7 @@
 package uk.ac.rhul.cs2800;
 
 import application.InvalidExpression;
+import java.util.EmptyStackException;
 import java.util.Scanner;
 
 public class StandardCalc {
@@ -49,16 +50,31 @@ public class StandardCalc {
         for (Symbol cycle : Symbol.values()) {
           if (cycle.toString().equals(token)) {
             check = cycle;
-            
             break;
           }
         }
+        // Looks at the current token and determines it's corresponding Symbol value.
         switch (check) {
           case INVALID:
             break;
+            // No need to do anything in this situation.
+          case RIGHT_BRACKET:
+            try {
+              Symbol nextOperator = values.pop();
+              while (nextOperator != Symbol.LEFT_BRACKET) {
+                revPolExpr.append(nextOperator.toString() + " ");
+                nextOperator = values.pop();
+              }
+            } catch (EmptyStackException e) {
+              throw new InvalidExpression("Mismatched parentheses");
+            }
+            // Gets the head value of the values stack and appends it to revPolExpr
+            // until a left bracket is encountered.
+            break;  
           default:
             values.push(check);
             break;
+            // Deals with all other symbols encountered.
         }
       }
       isNumber = true;
