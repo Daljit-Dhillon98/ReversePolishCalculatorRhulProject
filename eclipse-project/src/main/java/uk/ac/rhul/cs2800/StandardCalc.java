@@ -9,6 +9,7 @@ public class StandardCalc {
   private StrStack correctOrder = null;
   private String token = null;
   private OpStack values = null;
+  private RevPolishCalc rp = null;
   // Above variables declared private to prevent unintended alterations.
   protected StringBuilder revPolExpr = null;
   // Declared protected to allow use between uk.ac.rhul.cs2800 package.
@@ -20,6 +21,7 @@ public class StandardCalc {
     this.correctOrder = new StrStack();
     // The stack who's items are arranged in the order of the expression.
     this.values = new OpStack();
+    this.rp = new RevPolishCalc();
     Scanner in = new Scanner(expr);
     in.useDelimiter("(?<=\\D)(?=\\d)|(?=\\D)|(?<=\\d)(?=\\D)");
     // Prevents tokens such as "2)" being seen as 1 item to be pushed on the StrStack.
@@ -59,7 +61,7 @@ public class StandardCalc {
         switch (check) {
           case INVALID:
             break;
-            // No need to do anything in this situation.
+          // No need to do anything in this situation.
           case RIGHT_BRACKET:
             try {
               Symbol nextOperator = values.pop();
@@ -72,16 +74,16 @@ public class StandardCalc {
             }
             // Gets the head value of the values stack and appends it to revPolExpr
             // until a left bracket is encountered.
-            break;  
+            break;
           default:
             values.push(check);
             break;
-            // Deals with all other symbols encountered.
+          // Deals with all other symbols encountered.
         }
       }
       isNumber = true;
     }
-    
+
     while (values.size() > 0) {
       Symbol nextOperator;
       try {
@@ -97,7 +99,7 @@ public class StandardCalc {
       revPolExpr.append(nextOperator.toString() + " ");
     }
 
-    return 0;
+    return rp.evaluate(revPolExpr.toString());
   }
 
 }
