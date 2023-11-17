@@ -77,4 +77,14 @@ class TestStandardCalc {
     assertEquals("1 2 1 - + ", sc.revPolExpr.toString(),
         "The evaluate method should now fully convert infix to postfix.");
   }
+  
+  @Test
+  /*
+   * Test 10 Changed the return value from 0 (done initially to let class compile), to
+   * the reverse polish calculation output based on the string made from the StringBuilder.
+   */
+  void testUMLexampleProblem() throws InvalidExpression {
+    assertEquals(63, sc.evaluate("( 5 * ( 6 + 7 ) ) - 2"),
+        "The evaluate method should now fully convert infix to postfix.");
+  }
 }
