@@ -7,7 +7,7 @@ package application;
 public class CalcController {
   private CalcModel myModel;
   private ViewInterface myView;
-  private boolean infix;
+  private boolean isInFix;
 
   private void handleMultiply() {}
 
@@ -16,17 +16,31 @@ public class CalcController {
   CalcController(CalcModel model, ViewInterface view) {
     this.myModel = model;
     this.myView = view;
+    expressionTypeChange();
+    calculate();
+  }
+
+  /**
+   * Uses the methods from CalcView to determine calculation type for the program.
+   */
+  public void expressionTypeChange() {
     myView.addTypeObserver(opType -> {
       if (opType == OpType.STANDARD) {
-        this.infix = true;
+        this.isInFix = true;
       } else if (opType == OpType.REV_POLISH) {
-        this.infix = false;
+        this.isInFix = false;
       }
     });
+  }
+  
+  /**
+   * Uses methods from CalcView to call and receive output from chosen evaluate method.
+   */
+  public void calculate() {
     myView.addCalculateObserver(() -> {
       try {
-        String expression = view.getExpression();
-        float result = myModel.evaluate(expression, infix);
+        String expression = myView.getExpression();
+        float result = myModel.evaluate(expression, isInFix);
         myView.setAnswer(String.valueOf(result));
       } catch (InvalidExpression e) {
         myView.setAnswer("Invalid Expression");
