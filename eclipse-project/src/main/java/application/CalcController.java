@@ -23,5 +23,14 @@ public class CalcController {
         this.infix = false;
       }
     });
+    myView.addCalculateObserver(() -> {
+      try {
+        String expression = view.getExpression();
+        float result = myModel.evaluate(expression, infix);
+        myView.setAnswer(String.valueOf(result));
+      } catch (InvalidExpression e) {
+        myView.setAnswer("Invalid Expression");
+      }
+    });
   }
 }
