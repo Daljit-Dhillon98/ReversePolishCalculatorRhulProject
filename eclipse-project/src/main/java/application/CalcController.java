@@ -32,7 +32,7 @@ public class CalcController {
       }
     });
   }
-  
+
   /**
    * Uses methods from CalcView to call and receive output from chosen evaluate method.
    */
@@ -40,6 +40,7 @@ public class CalcController {
     myView.addCalculateObserver(() -> {
       try {
         String expression = myView.getExpression();
+        System.out.println(expression);
         float result = myModel.evaluate(expression, isInFix);
         myView.setAnswer(String.valueOf(result));
       } catch (InvalidExpression e) {
