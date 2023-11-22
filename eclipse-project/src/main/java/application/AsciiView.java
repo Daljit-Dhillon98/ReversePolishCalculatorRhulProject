@@ -26,14 +26,16 @@ public class AsciiView implements ViewInterface {
 
     while (!finished && s.hasNext()) {
       String t = s.next();
+      s.nextLine();
       switch (t.toUpperCase().charAt(0)) {
         case 'C':
           this.doCalculation.run();
-          System.out.println("Done");
+          System.out.println("Calculation complete");
           break;
         case '?':
           System.out.println("Please enter your expression");
           question = s.nextLine().trim();// Set current question.
+          System.out.println("Expression set!");
           break;
         case 'S':
           System.out.println("Set to Standard calculations");
