@@ -34,16 +34,16 @@ public class AsciiView implements ViewInterface {
           break;
         case '?':
           System.out.println("Please enter your expression");
-          question = s.nextLine().trim();// Set current question.
+          question = s.nextLine();// Set current question.
           System.out.println("Expression set!");
           break;
         case 'S':
           System.out.println("Set to Standard calculations");
-          state = "Standard"; // Set state for comparison.
+          updateState("Standard"); // Set state for comparison.
           break;
         case 'R':
           System.out.println("Set to Reverse polish");
-          state = "Reverse"; // Set state for comparison.
+          updateState("Reverse"); // Set state for comparison.
           break;
         case 'Q':
           System.out.println("Bye");
@@ -84,12 +84,21 @@ public class AsciiView implements ViewInterface {
 
   @Override
   public void addTypeObserver(Consumer<OpType> c) {
-    // Changes the observed OpType based on the string state
     if (state.equals("") || state.equals("Standard")) {
       c.accept(OpType.STANDARD);
+      System.out.println("OpType set to standard");
     } else {
       c.accept(OpType.REV_POLISH);
+      System.out.println("OpType set to rev");
     }
+    System.out.println("Type observer ascii");
+  }
+
+  public void updateState(String newState) {
+    this.state = newState;
+    // Notify observers about the OpType change
+    addTypeObserver(c -> {
+    }); // Trigger the observer logic again
   }
 
   @Override
