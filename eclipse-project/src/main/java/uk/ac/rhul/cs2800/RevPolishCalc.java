@@ -1,6 +1,7 @@
 package uk.ac.rhul.cs2800;
 
 import application.InvalidExpression;
+import java.util.EmptyStackException;
 import java.util.Scanner;
 
 /**
@@ -65,34 +66,38 @@ public class RevPolishCalc {
           check = cycle;
         }
       }
-      switch (check) {
-        case PLUS: {
-          this.numST.push(numST.pop() + numST.pop());
-          break;
-        }
-        case MINUS: {
-          float secondNumber = numST.pop();
-          // Need to store the first pop separately, as this should be the number
-          // that takes away during the calculation.
-          this.numST.push(numST.pop() - secondNumber);
-          break;
-        }
-        case DIVIDE: {
-          float secondNumber = numST.pop();
-          // Need to store the first pop separately, as this should be the number
-          // that takes away during the calculation.
-          this.numST.push(numST.pop() / secondNumber);
-          break;
-        }
-        case TIME: {
-          this.numST.push(numST.pop() * numST.pop());
-          break;
-        }
+      try {
+        switch (check) {
+          case PLUS: {
+            this.numST.push(numST.pop() + numST.pop());
+            break;
+          }
+          case MINUS: {
+            float secondNumber = numST.pop();
+            // Need to store the first pop separately, as this should be the number
+            // that takes away during the calculation.
+            this.numST.push(numST.pop() - secondNumber);
+            break;
+          }
+          case DIVIDE: {
+            float secondNumber = numST.pop();
+            // Need to store the first pop separately, as this should be the number
+            // that takes away during the calculation.
+            this.numST.push(numST.pop() / secondNumber);
+            break;
+          }
+          case TIME: {
+            this.numST.push(numST.pop() * numST.pop());
+            break;
+          }
 
-        default: {
-          throw new InvalidExpression(
-              "Incompatible operator; please correct the expression: " + expr);
+          default: {
+            throw new InvalidExpression(
+                "Incompatible operator; please correct the expression: " + expr);
+          }
         }
+      } catch(EmptyStackException e) {
+        throw new InvalidExpression("Improper expression given; please correct the expression");
       }
     }
 

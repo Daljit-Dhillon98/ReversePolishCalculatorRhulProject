@@ -10,7 +10,6 @@ import java.util.function.Consumer;
 public class AsciiView implements ViewInterface {
   // The current question that the calculator must solve: entered like ?3*(5+4)
   private String question;
-
   // This method will be injected so we can ask the controller to calculate
   Runnable doCalculation = null;
 
@@ -25,10 +24,25 @@ public class AsciiView implements ViewInterface {
 
     while (!finished && s.hasNext()) {
       String t = s.next();
+      s.nextLine();
       switch (t.toUpperCase().charAt(0)) {
-        case 'C': // Ask the controller to calculate
+        case 'C':
+          this.doCalculation.run();
+          System.out.println("Calculation complete");
           break;
-        case '?': // Set current question
+        case '?':
+          System.out.println("Please enter your expression");
+          question = s.nextLine();// Set current question.
+          System.out.println("Expression set!");
+          break;
+        case 'S':
+          System.out.println("Set to Standard calculations");
+          this.setCalculatorType.accept(OpType.STANDARD);
+          // RUN TYPE OBSERVER FROM HERE
+          break;
+        case 'R':
+          System.out.println("Set to Reverse polish");
+          this.setCalculatorType.accept(OpType.REV_POLISH);
           break;
         case 'Q':
           System.out.println("Bye");
@@ -52,19 +66,27 @@ public class AsciiView implements ViewInterface {
 
   @Override
   public String getExpression() {
-    return "0";
+    return question;
   }
 
   @Override
   public void setAnswer(String answer) {
-    System.out.println("Answer is just around the corner");
+    System.out.println(answer);
   }
 
   @Override
-  public void addCalculateObserver(Runnable f) {}
+  public void addCalculateObserver(Runnable f) {
+    // Makes the doCalculation variable an injected function; as set right now, it functions
+    // as a portable version of the calculate method from CalcController.
+    this.doCalculation = f;
+  }
 
   @Override
-  public void addTypeObserver(Consumer<OpType> c) {}
+  public void addTypeObserver(Consumer<OpType> c) {
+    // Makes the setCalculatorType variable an injected consumer; we can tweak it's OpType
+    // at a different point in the program.
+    this.setCalculatorType = c;
+  }
 
   @Override
   public void startView() {
