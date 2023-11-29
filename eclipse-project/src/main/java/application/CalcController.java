@@ -39,8 +39,7 @@ public class CalcController {
         float result = myModel.evaluate(expression, isInFix);
         myView.setAnswer(String.valueOf(result));
       } catch (InvalidExpression e) {
-        e.printStackTrace();
-        myView.setAnswer("Invalid Expression");
+        myView.setAnswer("Invalid Expression, please correct: " + myView.getExpression());
       }
     });
   }
