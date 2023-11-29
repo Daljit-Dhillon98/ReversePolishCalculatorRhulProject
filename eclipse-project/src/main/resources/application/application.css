@@ -1,1 +1,46 @@
-/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+.root {
+    -fx-font-family: 'Segoe UI', Helvetica, sans-serif;
+    -fx-background-color: #333333;
+}
+
+.label, .text {
+    -fx-text-fill: #ffffff;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #6f42c1;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-padding: 8 16;
+    -fx-effect: dropshadow(gaussian, #ffffff, 2, 0, 0, 0);
+}
+
+.toggle-button:disabled:hover {
+    -fx-background-color: #6f42c1;
+}
+
+.toggle-button:disabled {
+    -fx-opacity: 0.7;
+}
+
+.text-field {
+    -fx-background-color: #f8f9fa;
+    -fx-prompt-text-fill: #999999;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 3;
+}
+
+.text-field:focused {
+    -fx-background-color: #e2e6ea;
+    -fx-border-color: #6c757d;
+}
+
+.button#calcButton {
+    -fx-background-color: #333333;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, #ffffff, 2, 0, 0, 0);
+}
+
+.button#calcButton:hover {
+    -fx-background-color: #1a1a1a;
+}
