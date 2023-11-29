@@ -9,10 +9,6 @@ public class CalcController {
   private ViewInterface myView;
   private boolean isInFix;
 
-  private void handleMultiply() {}
-
-  private void handleTypeChange() {}
-
   CalcController(CalcModel model, ViewInterface view) {
     this.myModel = model;
     this.myView = view;
@@ -27,7 +23,7 @@ public class CalcController {
     myView.addTypeObserver(opType -> {
       if (opType == OpType.STANDARD) {
         this.isInFix = true;
-      } else if (opType == OpType.REV_POLISH) {
+      } else {
         this.isInFix = false;
       }
     });
