@@ -3,15 +3,13 @@
 Project Name: Calculator
 
 Description----------
-This program performs postfix and infix calculations. The GUI version is fully functional, while AsciiView is in development (currently supports only infix expressions).
+This program performs postfix and infix calculations. The GUI and ASCII versions are fully implemented.
 
 To switch to AsciiView:
-Remove the following lines in the Driver class:
+Give the argument 'a' (case insensitive) to the program when running. 
 
-if (System.console() == null) {
-    System.out.println("hello");
-    view = CalcView.getInstance();
-}
+To switch to GUI version:
+Will run the GUI version by default.
 
 Installation----------
 Prerequisites:
