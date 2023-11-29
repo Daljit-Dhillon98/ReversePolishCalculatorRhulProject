@@ -8,21 +8,25 @@ public class Driver {
   /**
    * The entry point for the calculator.
    * 
-   * @param args ignored - could be used to choose which view to load in future?
+   * @param args the command line argument used to determine what view the user wants.
+   *        Will load the GUI version by default and will only launch the Ascii version
+   *        if the user gives the argument 'a' - case insensitive.
    */
   public static void main(String[] args) {
     ViewInterface view = new AsciiView();
 
     CalcModel model = new CalcModel();
-    System.out.println("hello");
 
-    // Decide which view to build.
-    if (System.console() == null) {
-      System.out.println("hello");
+    // Check if the first argument is 'a' (case insensitive)
+    if (args.length > 0 && args[0].equalsIgnoreCase("a")) {
+      System.out.println("AsciiView chosen");
+      view = new AsciiView();
+    } else {
+      System.out.println("GUI view chosen");
       view = CalcView.getInstance();
     }
+
     new CalcController(model, view);
-    // All ready so begin the interface.
     view.startView();
   }
 }
