@@ -10,8 +10,6 @@ import java.util.function.Consumer;
 public class AsciiView implements ViewInterface {
   // The current question that the calculator must solve: entered like ?3*(5+4)
   private String question;
-  private String state = "";
-
   // This method will be injected so we can ask the controller to calculate
   Runnable doCalculation = null;
 
@@ -39,11 +37,12 @@ public class AsciiView implements ViewInterface {
           break;
         case 'S':
           System.out.println("Set to Standard calculations");
-          updateState("Standard"); // Set state for comparison.
+          this.setCalculatorType.accept(OpType.STANDARD);
+          // RUN TYPE OBSERVER FROM HERE
           break;
         case 'R':
           System.out.println("Set to Reverse polish");
-          updateState("Reverse"); // Set state for comparison.
+          this.setCalculatorType.accept(OpType.REV_POLISH);
           break;
         case 'Q':
           System.out.println("Bye");
@@ -84,21 +83,9 @@ public class AsciiView implements ViewInterface {
 
   @Override
   public void addTypeObserver(Consumer<OpType> c) {
-    if (state.equals("") || state.equals("Standard")) {
-      c.accept(OpType.STANDARD);
-      System.out.println("OpType set to standard");
-    } else {
-      c.accept(OpType.REV_POLISH);
-      System.out.println("OpType set to rev");
-    }
-    System.out.println("Type observer ascii");
-  }
-
-  public void updateState(String newState) {
-    this.state = newState;
-    // Notify observers about the OpType change
-    addTypeObserver(c -> {
-    }); // Trigger the observer logic again
+    // Makes the setCalculatorType variable an injected consumer; we can tweak it's OpType
+    // at a different point in the program.
+    this.setCalculatorType = c;
   }
 
   @Override
