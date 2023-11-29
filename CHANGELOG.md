@@ -1,3 +1,5 @@
+v1.3: The GUI has been updated to replace the stock version shown off since v0.1. This new implementation has a modern look to better satisfy the client.
+
 v1.2: The Driver class has now been updated to allow the user to choose which version of the program to run. If the program is passed the argument 'a' (case insensitive), then the program will run in the Ascii View format; in all other cases, it will default to the GUI version of the program.
 
 v1.1: The AsciiView is now fully implemented and offers full functionality along with the GUI implementation. AsciiView can perform both infix and postfix calculations. The AsciiView can currently only be accessed by removing the if statement found within the Driver class.
