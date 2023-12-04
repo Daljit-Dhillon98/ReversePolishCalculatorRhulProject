@@ -32,17 +32,18 @@ public class AsciiView implements ViewInterface {
           break;
         case '?':
           System.out.println("Please enter your expression");
-          question = s.nextLine();// Set current question.
+          question = s.nextLine(); // Set current question.
           System.out.println("Expression set!");
           break;
         case 'S':
           System.out.println("Set to Standard calculations");
           this.setCalculatorType.accept(OpType.STANDARD);
-          // RUN TYPE OBSERVER FROM HERE
+          // Set the shared OpType for the program.
           break;
         case 'R':
           System.out.println("Set to Reverse polish");
           this.setCalculatorType.accept(OpType.REV_POLISH);
+          // Set the shared OpType for the program.
           break;
         case 'Q':
           System.out.println("Bye");
