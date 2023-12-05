@@ -1,7 +1,7 @@
 package application;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class TestController {
@@ -9,7 +9,7 @@ class TestController {
   private ViewInterface view = null;
   private CalcModel model = null;
 
-  @Before
+  @BeforeEach
   public void setup() {
     this.model = new CalcModel();
   }
