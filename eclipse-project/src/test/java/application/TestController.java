@@ -42,7 +42,7 @@ class TestController {
    * function, current OpType, and expression given by the user. Methods now update
    * relevant variables, with the setAnswer printing the argument given to the user.
    */
-  void testAsciiRevSimple() {
+  void testRevSimple() {
     this.view = new MockView();
     this.testController = new CalcController(model, view);
     this.view.typeToBeSeen.accept(OpType.REV_POLISH);
@@ -51,7 +51,21 @@ class TestController {
     String output = outContent.toString().trim();
     assertEquals("11.0", output,
         "Check if controller produces correct postfix output when specified to and given appropriate string.");
-
   }
 
+  @Test
+  /*
+   * Test 3 No changes required; done to test what happens when the controller deals with
+   * isInFix being false.
+   */
+  void testStandSimple() {
+    this.view = new MockView();
+    this.testController = new CalcController(model, view);
+    this.view.typeToBeSeen.accept(OpType.STANDARD);
+    this.view.expression = ("60 + (88 - 8)");
+    this.view.functionToBeSeen.run();
+    String output = outContent.toString().trim();
+    assertEquals("140.0", output,
+        "Check if controller produces correct postfix output when specified to and given appropriate string.");
+  }
 }
