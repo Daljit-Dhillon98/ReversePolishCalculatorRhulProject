@@ -1,13 +1,13 @@
-package uk.ac.rhul.cs2800;
+package application;
 
 import java.util.function.Consumer;
-import application.OpType;
-import application.ViewInterface;
 
 /**
  * Used by the test suite as a View - it is convenient to have a mock view with public fields.
  */
 public class MockView implements ViewInterface {
+  public Runnable f = null;
+  public Consumer<OpType> c = null;
 
   @Override
   public void addCalculateObserver(Runnable f) {
