@@ -27,8 +27,8 @@ class TestController {
 
   @Test
   /*
-   * Test 1 Implemented the MockView class that currently implements the base methods
-   * from the ViewInterface class.
+   * Test 1 Implemented the MockView class that currently implements the base methods from the
+   * ViewInterface class.
    */
   void testConstructor() {
     this.view = new MockView();
@@ -38,9 +38,9 @@ class TestController {
 
   @Test
   /*
-   * Test 2 Implemented 3 global variables that will keep the values of the evaluate 
-   * function, current OpType, and expression given by the user. Methods now update
-   * relevant variables, with the setAnswer printing the argument given to the user.
+   * Test 2 Implemented 3 global variables that will keep the values of the evaluate function,
+   * current OpType, and expression given by the user. Methods now update relevant variables, with
+   * the setAnswer printing the argument given to the user.
    */
   void testRevSimple() {
     this.view = new MockView();
@@ -55,8 +55,8 @@ class TestController {
 
   @Test
   /*
-   * Test 3 No changes required; done to test what happens when the controller deals with
-   * isInFix being false.
+   * Test 3 No changes required; done to test what happens when the controller deals with isInFix
+   * being false.
    */
   void testStandSimple() {
     this.view = new MockView();
@@ -66,13 +66,13 @@ class TestController {
     this.view.functionToBeSeen.run();
     String output = outContent.toString().trim();
     assertEquals("140.0", output,
-        "Check if controller produces correct postfix output when specified to and given appropriate string.");
+        "Check if controller produces correct infix output when specified to and given appropriate string.");
   }
-  
+
   @Test
   /*
-   * Test 4 No changes required; done to test what happens when an invalid expression is
-   * set for the view and then used for the calculation.
+   * Test 4 No changes required; done to test what happens when an invalid expression is set for the
+   * view and then used for the calculation.
    */
   void testInvalidExpression() {
     this.view = new MockView();
@@ -82,7 +82,23 @@ class TestController {
     this.view.functionToBeSeen.run();
     String output = outContent.toString().trim();
     assertEquals("Invalid Expression, please correct: Hello", output,
-        "Giving evaluate an empty string as a parameter should throw the InvalidExpression exception.");
-    
+        "Setting the expression as Hello should cause an error message to be printed to the console.");
+  }
+
+  @Test
+  /*
+   * Test 5 No changes required; done to test what happens when the OpType is switched back and
+   * forth. Checks if the calculation still happens correctly.
+   */
+  void testRevComplex() {
+    this.view = new MockView();
+    this.testController = new CalcController(model, view);
+    this.view.typeToBeSeen.accept(OpType.STANDARD);
+    this.view.expression = ("5 6 7 + * 2 -");
+    this.view.typeToBeSeen.accept(OpType.REV_POLISH);
+    this.view.functionToBeSeen.run();
+    String output = outContent.toString().trim();
+    assertEquals("63.0", output,
+        "Check if controller produces correct postfix output when initially set for infix calculations and then switching to postfix.");
   }
 }
