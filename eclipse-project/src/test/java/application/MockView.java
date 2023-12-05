@@ -6,31 +6,28 @@ import java.util.function.Consumer;
  * Used by the test suite as a View - it is convenient to have a mock view with public fields.
  */
 public class MockView implements ViewInterface {
-  public Runnable f = null;
-  public Consumer<OpType> c = null;
+  public Runnable functionToBeSeen = null;
+  public Consumer<OpType> typeToBeSeen = null;
+  public String expression = null;
 
   @Override
   public void addCalculateObserver(Runnable f) {
-    // TODO Auto-generated method stub
-    
+    functionToBeSeen = f;
   }
 
   @Override
   public void addTypeObserver(Consumer<OpType> c) {
-    // TODO Auto-generated method stub
-    
+    typeToBeSeen = c;
   }
 
   @Override
   public String getExpression() {
-    // TODO Auto-generated method stub
-    return null;
+    return expression;
   }
 
   @Override
-  public void setAnswer(String a) {
-    // TODO Auto-generated method stub
-    
+  public void setAnswer(String answer) {
+    System.out.println(answer);
   }
   
   public void startView() {
