@@ -98,7 +98,8 @@
 							<!-- Add the excludes configuration -->
 							<excludes>
 								<!-- Exclude specific classes or packages from code coverage -->
-								<exclude>**/application/**</exclude>
+								<exclude>**/*View*</exclude>
+								<exclude>**/*Driver*</exclude>
 								<exclude>**/test/**/*</exclude>
 							</excludes>
 							<!-- Configure coverage rules -->
