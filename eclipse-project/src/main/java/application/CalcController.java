@@ -9,7 +9,7 @@ public class CalcController {
   private ViewInterface myView;
   private boolean isInFix;
 
-  public CalcController(CalcModel model, ViewInterface view) {
+  CalcController(CalcModel model, ViewInterface view) {
     this.myModel = model;
     this.myView = view;
     expressionTypeChange();
