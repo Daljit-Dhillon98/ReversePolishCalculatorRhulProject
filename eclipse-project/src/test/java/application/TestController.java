@@ -68,4 +68,21 @@ class TestController {
     assertEquals("140.0", output,
         "Check if controller produces correct postfix output when specified to and given appropriate string.");
   }
+  
+  @Test
+  /*
+   * Test 4 No changes required; done to test what happens when an invalid expression is
+   * set for the view and then used for the calculation.
+   */
+  void testInvalidExpression() {
+    this.view = new MockView();
+    this.testController = new CalcController(model, view);
+    this.view.typeToBeSeen.accept(OpType.STANDARD);
+    this.view.expression = ("Hello");
+    this.view.functionToBeSeen.run();
+    String output = outContent.toString().trim();
+    assertEquals("Invalid Expression, please correct: Hello", output,
+        "Giving evaluate an empty string as a parameter should throw the InvalidExpression exception.");
+    
+  }
 }
