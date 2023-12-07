@@ -1,3 +1,7 @@
+v1.3.2 Now includes the final UML diagram for the program as a whole
+
+v1.3.1 Now includes tests for the runnable program i.e. tests for what the application can do when being used by the user.
+
 v1.3: The GUI has been updated to replace the stock version shown off since v0.1. This new implementation has a modern look to better satisfy the client.
 
 v1.2: The Driver class has now been updated to allow the user to choose which version of the program to run. If the program is passed the argument 'a' (case insensitive), then the program will run in the Ascii View format; in all other cases, it will default to the GUI version of the program.
