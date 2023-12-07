@@ -1,4 +1,6 @@
-v1.3.2 Now includes the final UML diagram for the program as a whole
+v1.3.3 Now includes wishes document which describes desired features to add in an ideal world.
+
+v1.3.2 Now includes the final UML diagram for the program as a whole.
 
 v1.3.1 Now includes tests for the runnable program i.e. tests for what the application can do when being used by the user.
 
